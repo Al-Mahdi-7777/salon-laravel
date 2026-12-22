@@ -1,40 +1,59 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
+use App\Models\Booking;
+use Illuminate\Http\Request;
 
+// Home
 Route::get('/', function () {
     return view('salon');
 });
 
+// Services
 Route::get('/services', function () {
-    $services = [
-        ['name' => 'Haircut', 'price' => 1000],
-        ['name' => 'Manicure', 'price' => 800],
-        ['name' => 'Facial', 'price' => 1500],
-        ['name' => 'Hair Coloring', 'price' => 2500],
-    ];
-    return view('services', ['services' => $services]);
+    return view('services');
 });
 
+// Book form
 Route::get('/book', function () {
     return view('book');
 });
 
-Route::post('/book', function () {
-    \App\Models\Booking::create([
-        'name' => request('name'),
-        'service' => request('service'),
-        'date' => request('date'),
+// Save booking
+Route::post('/book', function (Request $request) {
+    $request->validate([
+        'name' => 'required',
+        'phone' => 'required',
+        'service' => 'required',
+        'date' => 'required|date',
     ]);
-    return "Thank you " . request('name') . "! Your booking is SAVED in the database 💾";
+
+    Booking::create([
+        'name' => $request->name,
+        'phone' => $request->phone,
+        'service' => $request->service,
+        'date' => $request->date,
+    ]);
+
+    return redirect('/book')->with('success', 'Booking saved! We will confrim soon.');
 });
 
+// LOGIN - show form
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+// LOGIN - check password
+Route::post('/login', [AuthController::class, 'login']);
+// LOGOUT
+Route::post('/logout', [AuthController::class, 'logout']);
+
+// Bookings - ONLY if logged in
 Route::get('/bookings', function () {
-    $bookings = \App\Models\Booking::all();
+    $bookings = Booking::latest()->get();
     return view('bookings', ['bookings' => $bookings]);
-});
+})->middleware('auth');
 
-Route::get('/bookings/{id}/delete', function ($id) {
-    \App\Models\Booking::find($id)->delete();
-    return redirect('/bookings');
-});
+// Delete - ONLY if logged in
+Route::delete('/bookings/{id}', function ($id) {
+    Booking::findOrFail($id)->delete();
+    return redirect('/bookings')->with('success', 'Booking deleted!');
+})->middleware('auth');
