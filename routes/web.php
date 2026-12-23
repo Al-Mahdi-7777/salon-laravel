@@ -57,3 +57,14 @@ Route::delete('/bookings/{id}', function ($id) {
     Booking::findOrFail($id)->delete();
     return redirect('/bookings')->with('success', 'Booking deleted!');
 })->middleware('auth');
+
+// Dashboard
+Route::get('/dashboard', function () {
+    $total = \App\Models\Booking::count();
+    $today = \App\Models\Booking::where('date', date('Y-m-d'))->count();
+    $haircut = \App\Models\Booking::where('service', 'Haircut')->count();
+    $manicure = \App\Models\Booking::where('service', 'Manicure')->count();
+    $facial = \App\Models\Booking::where('service', 'Facial')->count();
+
+    return view('dashboard', compact('total', 'today', 'haircut', 'manicure', 'facial'));
+})->middleware('auth');
