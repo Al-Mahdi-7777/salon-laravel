@@ -36,7 +36,7 @@ Route::post('/book', function (Request $request) {
         'date' => $request->date,
     ]);
 
-    return redirect('/book')->with('success', 'Booking saved! We will confrim soon.');
+    return redirect('/book')->with('success', 'Booking saved! We will confirm soon.');
 });
 
 // LOGIN - show form
