@@ -23,10 +23,10 @@ Route::get('/book', function () {
 // Save booking
 Route::post('/book', function (Request $request) {
     $request->validate([
-        'name' => 'required',
-        'phone' => 'required',
-        'service' => 'required',
-        'date' => 'required|date',
+        'name' => 'required|min:2',
+        'phone' => 'required|min:8',
+        'service' => 'required|in:Haircut,Manicure,Facial',
+        'date' => 'required|date|after_or_equal:today',
     ]);
 
     Booking::create([
@@ -71,6 +71,13 @@ Route::get('/bookings/{booking}/edit', function (Booking $booking) {
 
 // Save edit
 Route::put('/bookings/{booking}', function (Request $request, Booking $booking) {
+    $request->validate([
+        'name' => 'required|min:2',
+        'phone' => 'required|min:8',
+        'service' => 'required|in:Haircut,Manicure,Facial',
+        'date' => 'required|date|after_or_equal:today',
+    ]);
+
     $booking->update([
         'name' => $request->name,
         'phone' => $request->phone,
