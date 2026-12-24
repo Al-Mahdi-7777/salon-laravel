@@ -9,6 +9,7 @@
 <p>💅 Manicure: {{ $manicure }}</p>
 <p>✨ Facial: {{ $facial }}</p>
 
+<h2>💰 Estimated Revenue: {{ number_format($revenue) }} Lek</h2>
 <br>
 <a href="/bookings">See All Bookings</a> |
 <a href="/">Home</a>

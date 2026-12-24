@@ -106,6 +106,7 @@ Route::get('/dashboard', function () {
     $haircut = \App\Models\Booking::where('service', 'Haircut')->count();
     $manicure = \App\Models\Booking::where('service', 'Manicure')->count();
     $facial = \App\Models\Booking::where('service', 'Facial')->count();
+    $revenue = ($haircut * 1000) + ($manicure * 1500) + ($facial * 2500);
 
-    return view('dashboard', compact('total', 'today', 'haircut', 'manicure', 'facial'));
+    return view('dashboard', compact('total', 'today', 'haircut', 'manicure', 'facial', 'revenue'));
 })->middleware('auth');
