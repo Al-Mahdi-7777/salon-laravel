@@ -64,10 +64,13 @@ Route::get('/bookings', function () {
         ->when($filter == 'today', function ($query) {
             $query->where('date', date('Y-m-d'));
         })
+        ->when($filter == 'upcoming', function ($query) {
+            $query->where('date', '>=', date('Y-m-d'));
+        })
         ->orderBy('date', 'asc')
         ->get();
 
-    return view('bookings', ['bookings' => $bookings, 'search' => $search]);
+    return view('bookings', ['bookings' => $bookings, 'search' => $search, 'filter' => $filter]);
 })->middleware('auth');
 
 // Show edit form

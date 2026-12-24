@@ -18,7 +18,12 @@
     @csrf
     <button type="submit" style="background: #dc3545; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer;">Logout</button>
 </form>
+
 <br><br>
+<a href="/bookings">All</a> |
+<a href="/bookings?filter=today">Today</a> |
+<a href="/bookings?filter=upcoming">Upcoming</a>
+<br>
 
 @if(session('success'))
     <p style="color: green;">{{ session('success') }}</p>
