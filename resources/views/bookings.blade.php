@@ -1,8 +1,24 @@
 <h1>All Bookings 📋</h1>
-<form method="POST" action="/logout" style="text-align: right;">
+
+<a href="/dashboard">📊 Dashboard</a> |
+<a href="/">Home</a>
+<br><br>
+
+<a href="/bookings">All</a> |
+<a href="/bookings?filter=today">Today Only</a>
+<br>
+
+<form method="GET" action="/bookings" style="display: inline;">
+    <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Search name or phone...">
+    <button type="submit">Search 🔍</button>
+    <a href="/bookings">Clear</a>
+</form>
+
+<form method="POST" action="/logout" style="display: inline;">
     @csrf
     <button type="submit" style="background: #dc3545; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer;">Logout</button>
 </form>
+<br><br>
 
 @if(session('success'))
     <p style="color: green;">{{ session('success') }}</p>
@@ -20,4 +36,5 @@
     </li>
   @endforeach
 </ul>
+
 <a href="/">Back Home</a>

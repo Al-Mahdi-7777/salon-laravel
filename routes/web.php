@@ -48,8 +48,20 @@ Route::post('/logout', [AuthController::class, 'logout']);
 
 // Bookings - ONLY if logged in
 Route::get('/bookings', function () {
-    $bookings = Booking::latest()->get();
-    return view('bookings', ['bookings' => $bookings]);
+    $search = request('search');
+    $filter = request('filter');
+
+    $bookings = Booking::when($search, function ($query, $search) {
+            $query->where('name', 'like', '%' . $search . '%')
+                  ->orWhere('phone', 'like', '%' . $search . '%');
+        })
+        ->when($filter == 'today', function ($query) {
+            $query->where('date', date('Y-m-d'));
+        })
+        ->latest()
+        ->get();
+
+    return view('bookings', ['bookings' => $bookings, 'search' => $search]);
 })->middleware('auth');
 
 // Delete - ONLY if logged in
