@@ -12,7 +12,13 @@ Route::get('/', function () {
 
 // Services
 Route::get('/services', function () {
-    return view('services');
+    $services = [
+        ['name' => 'Haircut', 'price' => 1000],
+        ['name' => 'Manicure', 'price' => 1500],
+        ['name' => 'Facial', 'price' => 2500],
+    ];
+
+    return view('services', ['services' => $services]);
 });
 
 // Book form
@@ -58,7 +64,7 @@ Route::get('/bookings', function () {
         ->when($filter == 'today', function ($query) {
             $query->where('date', date('Y-m-d'));
         })
-        ->latest()
+        ->orderBy('date', 'asc')
         ->get();
 
     return view('bookings', ['bookings' => $bookings, 'search' => $search]);
