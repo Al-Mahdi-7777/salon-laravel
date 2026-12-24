@@ -64,6 +64,22 @@ Route::get('/bookings', function () {
     return view('bookings', ['bookings' => $bookings, 'search' => $search]);
 })->middleware('auth');
 
+// Show edit form
+Route::get('/bookings/{booking}/edit', function (Booking $booking) {
+    return view('edit-booking', ['booking' => $booking]);
+})->middleware('auth');
+
+// Save edit
+Route::put('/bookings/{booking}', function (Request $request, Booking $booking) {
+    $booking->update([
+        'name' => $request->name,
+        'phone' => $request->phone,
+        'service' => $request->service,
+        'date' => $request->date,
+    ]);
+    return redirect('/bookings')->with('success', 'Booking updated!');
+})->middleware('auth');
+
 // Delete - ONLY if logged in
 Route::delete('/bookings/{id}', function ($id) {
     Booking::findOrFail($id)->delete();

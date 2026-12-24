@@ -28,6 +28,7 @@
   @foreach ($bookings as $b)
     <li>
         {{ $b->name }} ({{ $b->phone }}) - {{ $b->service }} on {{ $b->date }}
+        <a href="/bookings/{{ $b->id }}/edit">Edit ✏️</a>
         <form method="POST" action="/bookings/{{ $b->id }}" style="display: inline;">
             @csrf
             @method('DELETE')
