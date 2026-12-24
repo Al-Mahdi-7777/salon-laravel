@@ -18,9 +18,9 @@
   <p>Phone: <input type="text" name="phone" value="{{ old('phone') }}" required></p>
   <p>Service:
     <select name="service">
-      <option value="Haircut" {{ old('service') == 'Haircut' ? 'selected' : '' }}>Haircut</option>
-      <option value="Manicure" {{ old('service') == 'Manicure' ? 'selected' : '' }}>Manicure</option>
-      <option value="Facial" {{ old('service') == 'Facial' ? 'selected' : '' }}>Facial</option>
+      <option value="Haircut" {{ old('service', $selected) == 'Haircut' ? 'selected' : '' }}>Haircut</option>
+      <option value="Manicure" {{ old('service', $selected) == 'Manicure' ? 'selected' : '' }}>Manicure</option>
+      <option value="Facial" {{ old('service', $selected) == 'Facial' ? 'selected' : '' }}>Facial</option>
     </select>
   </p>
   <p>Date: <input type="date" name="date" value="{{ old('date') }}" required></p>

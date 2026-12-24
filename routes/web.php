@@ -23,7 +23,7 @@ Route::get('/services', function () {
 
 // Book form
 Route::get('/book', function () {
-    return view('book');
+    return view('book', ['selected' => request('service')]);
 });
 
 // Save booking
