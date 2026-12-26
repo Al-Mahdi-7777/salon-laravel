@@ -56,6 +56,7 @@ Route::post('/logout', [AuthController::class, 'logout']);
 Route::get('/bookings', function () {
     $search = request('search');
     $filter = request('filter');
+    $status = request('status');
 
     $bookings = Booking::when($search, function ($query, $search) {
             $query->where('name', 'like', '%' . $search . '%')
@@ -67,10 +68,13 @@ Route::get('/bookings', function () {
         ->when($filter == 'upcoming', function ($query) {
             $query->where('date', '>=', date('Y-m-d'));
         })
+        ->when($status, function ($query, $status) {
+            $query->where('status', $status);
+        })
         ->orderBy('date', 'asc')
         ->get();
 
-    return view('bookings', ['bookings' => $bookings, 'search' => $search, 'filter' => $filter]);
+    return view('bookings', ['bookings' => $bookings, 'search' => $search, 'filter' => $filter, 'status' => $status]);
 })->middleware('auth');
 
 // Show edit form

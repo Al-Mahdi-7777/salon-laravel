@@ -20,6 +20,11 @@
 <a href="/bookings?filter=today">Today</a> |
 <a href="/bookings?filter=upcoming">Upcoming</a>
 <br>
+<br>
+<a href="/bookings?status=pending">Pending ⏳</a> |
+<a href="/bookings?status=confirmed">Confirmed ✅</a> |
+<a href="/bookings?status=cancelled">Cancelled 🚫</a>
+<br>
 
 @if(session('success'))
     <p style="color: green;">{{ session('success') }}</p>
@@ -28,7 +33,7 @@
 <ul>
   @foreach ($bookings as $b)
     <li>
-        {{ $b->name }} ({{ $b->phone }}) - {{ $b->service }} on {{ $b->date }} - [{{ $b->status }}]
+        {{ $b->name }} ({{ $b->phone }}) - {{ $b->service }} on {{ $b->date }} - <span style="color: {{ $b->status == 'confirmed' ? 'green' : ($b->status == 'cancelled' ? 'red' : 'orange') }}; font-weight: bold;">[{{ $b->status }}]</span>
         <a href="/bookings/{{ $b->id }}/edit">Edit ✏️</a>
         <form method="POST" action="/bookings/{{ $b->id }}/status" style="display: inline;">
             @csrf
