@@ -33,7 +33,8 @@
 <ul>
   @foreach ($bookings as $b)
     <li>
-        {{ $b->name }} ({{ $b->phone }}) - {{ $b->service }} on {{ $b->date }} - <span style="color: {{ $b->status == 'confirmed' ? 'green' : ($b->status == 'cancelled' ? 'red' : 'orange') }}; font-weight: bold;">[{{ $b->status }}]</span>
+        {{ $b->name }} ({{ $b->phone }}) - {{ $b->service }} on {{ $b->date }} at {{ $b->time ? substr($b->time, 0, 5) : '--:--' }} - 
+        <span style="color: {{ $b->status == 'confirmed' ? 'green' : ($b->status == 'cancelled' ? 'red' : 'orange') }}; font-weight: bold;">[{{ $b->status }}]</span>
         <a href="/bookings/{{ $b->id }}/edit">Edit ✏️</a>
         <form method="POST" action="/bookings/{{ $b->id }}/status" style="display: inline;">
             @csrf

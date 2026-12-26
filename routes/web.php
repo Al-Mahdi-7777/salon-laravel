@@ -33,6 +33,7 @@ Route::post('/book', function (Request $request) {
         'phone' => 'required|min:8',
         'service' => 'required|in:Haircut,Manicure,Facial',
         'date' => 'required|date|after_or_equal:today',
+        'time' => 'required|date_format:H:i',
     ]);
 
     Booking::create([
@@ -40,6 +41,7 @@ Route::post('/book', function (Request $request) {
         'phone' => $request->phone,
         'service' => $request->service,
         'date' => $request->date,
+        'time' => $request->time,
     ]);
 
     return redirect('/book')->with('success', 'Booking saved! We will confirm soon.');
@@ -89,6 +91,7 @@ Route::put('/bookings/{booking}', function (Request $request, Booking $booking) 
         'phone' => 'required|min:8',
         'service' => 'required|in:Haircut,Manicure,Facial',
         'date' => 'required|date|after_or_equal:today',
+        'time' => 'required|date_format:H:i',
     ]);
 
     $booking->update([
@@ -96,6 +99,7 @@ Route::put('/bookings/{booking}', function (Request $request, Booking $booking) 
         'phone' => $request->phone,
         'service' => $request->service,
         'date' => $request->date,
+        'time' => $request->time,
     ]);
     return redirect('/bookings')->with('success', 'Booking updated!');
 })->middleware('auth');

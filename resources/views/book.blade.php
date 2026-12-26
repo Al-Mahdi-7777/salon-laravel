@@ -24,6 +24,7 @@
     </select>
   </p>
   <p>Date: <input type="date" name="date" value="{{ old('date') }}" required></p>
+  <p>Time: <input type="time" name="time" value="{{ old('time') }}" required></p>
   <button type="submit">Book Now</button>
 </form>
 <a href="/">Back Home</a>

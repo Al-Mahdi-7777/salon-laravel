@@ -6,5 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class Booking extends Model
 {
-    protected $fillable = ['name', 'phone', 'service', 'date', 'status'];
+    protected $fillable = ['name', 'phone', 'service', 'date', 'time', 'status'];
 }

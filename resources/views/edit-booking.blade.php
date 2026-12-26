@@ -28,6 +28,9 @@
     <label>Date:</label><br>
     <input type="date" name="date" value="{{ old('date', $booking->date) }}" required><br><br>
 
+    <label>Time:</label><br>
+    <input type="time" name="time" value="{{ old('time', $booking->time ? substr($booking->time, 0, 5) : '') }}" required><br><br>
+
     <button type="submit">Save Changes</button>
 </form>
 
