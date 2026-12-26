@@ -4,10 +4,6 @@
 <a href="/">Home</a>
 <br><br>
 
-<a href="/bookings">All</a> |
-<a href="/bookings?filter=today">Today Only</a>
-<br>
-
 <form method="GET" action="/bookings" style="display: inline;">
     <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Search name or phone...">
     <button type="submit">Search 🔍</button>
@@ -32,8 +28,18 @@
 <ul>
   @foreach ($bookings as $b)
     <li>
-        {{ $b->name }} ({{ $b->phone }}) - {{ $b->service }} on {{ $b->date }}
+        {{ $b->name }} ({{ $b->phone }}) - {{ $b->service }} on {{ $b->date }} - [{{ $b->status }}]
         <a href="/bookings/{{ $b->id }}/edit">Edit ✏️</a>
+        <form method="POST" action="/bookings/{{ $b->id }}/status" style="display: inline;">
+            @csrf
+            <input type="hidden" name="status" value="confirmed">
+            <button type="submit">Confirm ✅</button>
+        </form>
+        <form method="POST" action="/bookings/{{ $b->id }}/status" style="display: inline;">
+            @csrf
+            <input type="hidden" name="status" value="cancelled">
+            <button type="submit">Cancel 🚫</button>
+        </form>
         <form method="POST" action="/bookings/{{ $b->id }}" style="display: inline;">
             @csrf
             @method('DELETE')
