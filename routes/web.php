@@ -116,10 +116,13 @@ Route::delete('/bookings/{id}', function ($id) {
 Route::get('/dashboard', function () {
     $total = \App\Models\Booking::count();
     $today = \App\Models\Booking::where('date', date('Y-m-d'))->count();
-    $haircut = \App\Models\Booking::where('service', 'Haircut')->count();
-    $manicure = \App\Models\Booking::where('service', 'Manicure')->count();
-    $facial = \App\Models\Booking::where('service', 'Facial')->count();
+    $pending = \App\Models\Booking::where('status', 'pending')->count();
+    $confirmed = \App\Models\Booking::where('status', 'confirmed')->count();
+    $cancelled = \App\Models\Booking::where('status', 'cancelled')->count();
+    $haircut = \App\Models\Booking::where('service', 'Haircut')->where('status', '!=', 'cancelled')->count();
+    $manicure = \App\Models\Booking::where('service', 'Manicure')->where('status', '!=', 'cancelled')->count();
+    $facial = \App\Models\Booking::where('service', 'Facial')->where('status', '!=', 'cancelled')->count();
     $revenue = ($haircut * 1000) + ($manicure * 1500) + ($facial * 2500);
 
-    return view('dashboard', compact('total', 'today', 'haircut', 'manicure', 'facial', 'revenue'));
+    return view('dashboard', compact('total', 'today', 'pending', 'confirmed', 'cancelled', 'haircut', 'manicure', 'facial', 'revenue'));
 })->middleware('auth');

@@ -3,7 +3,10 @@
 
 <h2>Total Bookings: {{ $total }}</h2>
 <h2>Today's Bookings: {{ $today }}</h2>
-
+<h3>By Status:</h3>
+<p>⏳ Pending: {{ $pending }}</p>
+<p>✅ Confirmed: {{ $confirmed }}</p>
+<p>🚫 Cancelled: {{ $cancelled }}</p>
 <h3>By Service:</h3>
 <p>💇 Haircut: {{ $haircut }}</p>
 <p>💅 Manicure: {{ $manicure }}</p>
