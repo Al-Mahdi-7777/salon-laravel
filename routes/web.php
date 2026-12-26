@@ -36,6 +36,16 @@ Route::post('/book', function (Request $request) {
         'time' => 'required|date_format:H:i',
     ]);
 
+    $exists = Booking::where('service', $request->service)
+        ->where('date', $request->date)
+        ->where('time', $request->time)
+        ->where('status', '!=', 'cancelled')
+        ->exists();
+
+    if ($exists) {
+        return back()->withErrors(['time' => 'That time is already booked for this service. Please choose another time.'])->withInput();
+    }
+
     Booking::create([
         'name' => $request->name,
         'phone' => $request->phone,
@@ -93,6 +103,17 @@ Route::put('/bookings/{booking}', function (Request $request, Booking $booking) 
         'date' => 'required|date|after_or_equal:today',
         'time' => 'required|date_format:H:i',
     ]);
+
+    $exists = Booking::where('service', $request->service)
+        ->where('date', $request->date)
+        ->where('time', $request->time)
+        ->where('status', '!=', 'cancelled')
+        ->where('id', '!=', $booking->id)
+        ->exists();
+
+    if ($exists) {
+        return back()->withErrors(['time' => 'That time is already booked for this service.'])->withInput();
+    }
 
     $booking->update([
         'name' => $request->name,
