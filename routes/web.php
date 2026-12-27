@@ -68,6 +68,9 @@ Route::get('/booked-times', function (Request $request) {
     return Booking::where('service', $request->service)
         ->where('date', $request->date)
         ->where('status', '!=', 'cancelled')
+        ->when($request->exclude, function ($query, $exclude) {
+            $query->where('id', '!=', $exclude);
+        })
         ->pluck('time');
 });
 

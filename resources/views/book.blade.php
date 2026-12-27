@@ -31,6 +31,7 @@
       @endforeach
     </select>
   </p>
+  <button type="submit">Book Now</button>
 </form>
 <a href="/">Back Home</a>
 
