@@ -64,6 +64,13 @@ Route::post('/login', [AuthController::class, 'login']);
 // LOGOUT
 Route::post('/logout', [AuthController::class, 'logout']);
 
+Route::get('/booked-times', function (Request $request) {
+    return Booking::where('service', $request->service)
+        ->where('date', $request->date)
+        ->where('status', '!=', 'cancelled')
+        ->pluck('time');
+});
+
 // Bookings - ONLY if logged in
 Route::get('/bookings', function () {
     $search = request('search');
