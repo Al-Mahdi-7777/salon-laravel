@@ -94,6 +94,7 @@ Route::get('/bookings', function () {
             $query->where('status', $status);
         })
         ->orderBy('date', 'asc')
+        ->orderBy('time', 'asc')
         ->get();
 
     return view('bookings', ['bookings' => $bookings, 'search' => $search, 'filter' => $filter, 'status' => $status]);
