@@ -7,6 +7,11 @@
 @auth
   <a href="/bookings">Bookings</a> |
   <a href="/dashboard">Dashboard</a>
+    |
+  <form method="POST" action="/logout" style="display:inline">
+    @csrf
+    <button type="submit">Logout</button>
+  </form>
 @endauth
 
 @guest
