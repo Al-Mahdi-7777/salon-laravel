@@ -93,6 +93,9 @@ Route::get('/bookings', function () {
         ->when($filter == 'upcoming', function ($query) {
             $query->where('date', '>=', date('Y-m-d'));
         })
+        ->when($filter == 'past', function ($query) {
+            $query->where('date', '<', date('Y-m-d'));
+        })
         ->when($status, function ($query, $status) {
             $query->where('status', $status);
         })

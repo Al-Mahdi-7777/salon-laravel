@@ -19,7 +19,8 @@
 <a href="/bookings" style="{{ !$filter ? 'font-weight:bold; background:#ddd; padding:2px 8px; border-radius:10px;' : '' }}">All</a> |
 <a href="/bookings?filter=today" style="{{ $filter == 'today' ? 'font-weight:bold; background:#fff3cd; padding:2px 8px; border-radius:10px;' : '' }}">Today</a> |
 <a href="/bookings?filter=tomorrow" style="{{ $filter == 'tomorrow' ? 'font-weight:bold; background:#cfe2ff; padding:2px 8px; border-radius:10px;' : '' }}">Tomorrow 🔜</a> |
-<a href="/bookings?filter=upcoming" style="{{ $filter == 'upcoming' ? 'font-weight:bold; background:#d1e7dd; padding:2px 8px; border-radius:10px;' : '' }}">Upcoming</a>
+<a href="/bookings?filter=upcoming" style="{{ $filter == 'upcoming' ? 'font-weight:bold; background:#d1e7dd; padding:2px 8px; border-radius:10px;' : '' }}">Upcoming</a> | 
+<a href="/bookings?filter=past" style="{{ $filter == 'past' ? 'font-weight:bold; background:#e2e3e5; padding:2px 8px; border-radius:10px;' : '' }}">Past</a>
 <br>
 <br>
 <a href="/bookings?status=pending">Pending ⏳</a> |
