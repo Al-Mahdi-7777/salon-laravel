@@ -87,6 +87,9 @@ Route::get('/bookings', function () {
         ->when($filter == 'today', function ($query) {
             $query->where('date', date('Y-m-d'));
         })
+        ->when($filter == 'tomorrow', function ($query) {
+            $query->where('date', date('Y-m-d', strtotime('+1 day')));
+        })
         ->when($filter == 'upcoming', function ($query) {
             $query->where('date', '>=', date('Y-m-d'));
         })

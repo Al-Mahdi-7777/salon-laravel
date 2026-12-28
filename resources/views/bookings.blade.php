@@ -18,6 +18,7 @@
 <br><br>
 <a href="/bookings">All</a> |
 <a href="/bookings?filter=today">Today</a> |
+<a href="/bookings?filter=tomorrow">Tomorrow 🔜</a> |
 <a href="/bookings?filter=upcoming">Upcoming</a>
 <br>
 <br>
