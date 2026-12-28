@@ -43,7 +43,7 @@
         @elseif($b->date == date('Y-m-d')) <b>⭐ TODAY</b>
         @endif
         {{ $b->name }} ({{ $b->phone }})
-        <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $b->phone) }}" target="_blank" style="background:#25D366; color:white; padding:2px 8px; border-radius:10px; text-decoration:none; font-size:12px;">💬 WhatsApp</a>
+        <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $b->phone) }}?text={{ urlencode('Hello ' . $b->name . ', your ' . $b->service . ' booking on ' . $b->date . ' at ' . ($b->time ? substr($b->time, 0, 5) : '--:--') . ' is ' . $b->status . '.') }}" target="_blank" style="background:#25D366; color:white; padding:2px 8px; border-radius:10px; text-decoration:none; font-size:12px;">💬 WhatsApp</a>
         - {{ $b->service }} on {{ $b->date }} at {{ $b->time ? substr($b->time, 0, 5) : '--:--' }} - 
         <span style="color: {{ $b->status == 'confirmed' ? 'green' : ($b->status == 'cancelled' ? 'red' : 'orange') }}; font-weight: bold;">[{{ $b->status }}]</span>
         <a href="/bookings/{{ $b->id }}/edit">Edit ✏️</a>
