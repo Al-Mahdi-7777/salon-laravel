@@ -103,7 +103,15 @@ Route::get('/bookings', function () {
         ->orderBy('time', 'asc')
         ->get();
 
-    return view('bookings', ['bookings' => $bookings, 'search' => $search, 'filter' => $filter, 'status' => $status]);
+    $counts = [
+        'all' => Booking::count(),
+        'today' => Booking::where('date', date('Y-m-d'))->count(),
+        'tomorrow' => Booking::where('date', date('Y-m-d', strtotime('+1 day')))->count(),
+        'upcoming' => Booking::where('date', '>=', date('Y-m-d'))->count(),
+        'past' => Booking::where('date', '<', date('Y-m-d'))->count(),
+    ];
+
+    return view('bookings', ['bookings' => $bookings, 'search' => $search, 'filter' => $filter, 'status' => $status, 'counts' => $counts]);
 })->middleware('auth');
 
 // Show edit form
