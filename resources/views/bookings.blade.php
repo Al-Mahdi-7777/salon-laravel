@@ -38,9 +38,10 @@
 
 <ul>
   @foreach ($bookings as $b)
-    <li style="padding: 8px; margin: 4px 0; border-radius: 6px; @if($b->date < date('Y-m-d')) background: #eee; opacity: 0.6; @elseif($b->date == date('Y-m-d')) background: #fff3cd; border: 1px solid #ffc107; @endif">
+    <li style="padding: 8px; margin: 4px 0; border-radius: 6px; @if($b->date < date('Y-m-d')) background: #eee; opacity: 0.6; @elseif($b->date == date('Y-m-d')) background: #fff3cd; border: 1px solid #ffc107; @elseif($b->date == date('Y-m-d', strtotime('+1 day'))) background: #cfe2ff; border: 1px solid #0d6efd; @endif">
         @if($b->date < date('Y-m-d')) <b>⏪ PAST</b>
         @elseif($b->date == date('Y-m-d')) <b>⭐ TODAY</b>
+        @elseif($b->date == date('Y-m-d', strtotime('+1 day'))) <b>🔜 TOMORROW</b>
         @endif
         {{ $b->name }} ({{ $b->phone }})
         <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $b->phone) }}?text={{ urlencode('Hello ' . $b->name . ', your ' . $b->service . ' booking on ' . $b->date . ' at ' . ($b->time ? substr($b->time, 0, 5) : '--:--') . ' is ' . $b->status . '.') }}" target="_blank" style="background:#25D366; color:white; padding:2px 8px; border-radius:10px; text-decoration:none; font-size:12px;">💬 WhatsApp</a>
