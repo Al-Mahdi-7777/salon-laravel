@@ -30,6 +30,12 @@
     <p style="color: green;">{{ session('success') }}</p>
 @endif
 
+<p>Showing <b>{{ $bookings->count() }}</b> booking(s)</p>
+
+@if($bookings->isEmpty())
+    <p style="background: #f8d7da; padding: 10px; border-radius: 6px;">😢 No bookings found. Try another search.</p>
+@endif
+
 <ul>
   @foreach ($bookings as $b)
     <li style="padding: 8px; margin: 4px 0; border-radius: 6px; @if($b->date < date('Y-m-d')) background: #eee; opacity: 0.6; @elseif($b->date == date('Y-m-d')) background: #fff3cd; border: 1px solid #ffc107; @endif">
