@@ -32,9 +32,9 @@
 
 <ul>
   @foreach ($bookings as $b)
-    <li style="padding: 8px; margin: 4px 0; border-radius: 6px; {{ $b->date == date('Y-m-d') ? 'background: #fff3cd; border: 1px solid #ffc107;' : '' }}">
-        @if($b->date == date('Y-m-d'))
-        <b>⭐ TODAY</b>
+    <li style="padding: 8px; margin: 4px 0; border-radius: 6px; @if($b->date < date('Y-m-d')) background: #eee; opacity: 0.6; @elseif($b->date == date('Y-m-d')) background: #fff3cd; border: 1px solid #ffc107; @endif">
+        @if($b->date < date('Y-m-d')) <b>⏪ PAST</b>
+        @elseif($b->date == date('Y-m-d')) <b>⭐ TODAY</b>
         @endif
         {{ $b->name }} ({{ $b->phone }}) - {{ $b->service }} on {{ $b->date }} at {{ $b->time ? substr($b->time, 0, 5) : '--:--' }} - 
         <span style="color: {{ $b->status == 'confirmed' ? 'green' : ($b->status == 'cancelled' ? 'red' : 'orange') }}; font-weight: bold;">[{{ $b->status }}]</span>
