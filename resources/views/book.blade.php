@@ -1,39 +1,56 @@
-@if(session('success'))
-  <p style="color: green;">{{ session('success') }}</p>
-@endif
+<style>
+body { font-family: Arial, sans-serif; background:#f4f4f5; margin:0; padding:24px; }
+a { color:#111; }
+label { display:block; font-weight:bold; margin:16px 0 6px; }
+input, select { width:100%; padding:12px; border:1px solid #ddd; border-radius:8px; font-size:15px; box-sizing:border-box; background:white; }
+</style>
 
-<h1>Book Appointment 📅</h1>
+<div style="max-width:520px; margin:40px auto; background:white; padding:32px; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.08);">
+    <h1 style="margin:0; text-align:center;">Book Appointment 📅</h1>
+    <p style="color:#666; text-align:center;">Choose your service, date and time</p>
 
-@if ($errors->any())
-    <div style="color: red;">
-        @foreach ($errors->all() as $error)
-            <p>{{ $error }}</p>
-        @endforeach
-    </div>
-@endif
+    @if(session('success'))
+        <p style="background:#d1e7dd; color:#14532d; padding:12px; border-radius:8px;">✅ {{ session('success') }}</p>
+    @endif
 
-<form method="POST" action="/book">
-  @csrf
-  <p>Name: <input type="text" name="name" value="{{ old('name') }}" required></p>
-  <p>Phone: <input type="text" name="phone" value="{{ old('phone') }}" required></p>
-    <p>Service:
-    <select name="service" id="service">
-      <option value="Haircut" {{ old('service', $selected) == 'Haircut' ? 'selected' : '' }}>Haircut</option>
-      <option value="Manicure" {{ old('service', $selected) == 'Manicure' ? 'selected' : '' }}>Manicure</option>
-      <option value="Facial" {{ old('service', $selected) == 'Facial' ? 'selected' : '' }}>Facial</option>
-    </select>
-  </p>
-  <p>Date: <input type="date" name="date" id="date" value="{{ old('date') }}" required></p>
-  <p>Time:
-    <select name="time" id="time" required>
-      @foreach(['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00'] as $t)
-        <option value="{{ $t }}" {{ old('time') == $t ? 'selected' : '' }}>{{ $t }}</option>
-      @endforeach
-    </select>
-  </p>
-  <button type="submit">Book Now</button>
-</form>
-<a href="/">Back Home</a>
+    @if ($errors->any())
+        <div style="background:#fee2e2; color:#991b1b; padding:12px; border-radius:8px;">
+            @foreach ($errors->all() as $error)
+                <p style="margin:4px 0;">{{ $error }}</p>
+            @endforeach
+        </div>
+    @endif
+
+    <form method="POST" action="/book">
+        @csrf
+        <label>Name</label>
+        <input type="text" name="name" value="{{ old('name') }}" placeholder="Your name" required>
+
+        <label>Phone</label>
+        <input type="text" name="phone" value="{{ old('phone') }}" placeholder="06x xxx xxxx" required>
+
+        <label>Service</label>
+        <select name="service" id="service">
+            <option value="Haircut" {{ old('service', $selected) == 'Haircut' ? 'selected' : '' }}>💇 Haircut</option>
+            <option value="Manicure" {{ old('service', $selected) == 'Manicure' ? 'selected' : '' }}>💅 Manicure</option>
+            <option value="Facial" {{ old('service', $selected) == 'Facial' ? 'selected' : '' }}>✨ Facial</option>
+        </select>
+
+        <label>Date</label>
+        <input type="date" name="date" id="date" value="{{ old('date') }}" required>
+
+        <label>Time</label>
+        <select name="time" id="time" required>
+            @foreach(['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00'] as $t)
+                <option value="{{ $t }}" {{ old('time') == $t ? 'selected' : '' }}>{{ $t }}</option>
+            @endforeach
+        </select>
+
+        <button type="submit" style="width:100%; background:#111; color:white; border:none; padding:14px; border-radius:10px; font-size:16px; font-weight:bold; cursor:pointer; margin-top:24px;">Book Now</button>
+    </form>
+
+    <p style="text-align:center; margin-top:20px;"><a href="/" style="color:#666; text-decoration:none;">← Back Home</a></p>
+</div>
 
 <script>
 const service = document.getElementById('service');
