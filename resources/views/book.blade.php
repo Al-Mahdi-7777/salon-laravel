@@ -62,7 +62,7 @@ async function checkTimes() {
     const res = await fetch(`/booked-times?service=${service.value}&date=${date.value}`);
     const booked = await res.json();
 
-        const now = new Date();
+    const now = new Date();
     const today = now.toLocaleDateString('en-CA');
     const currentTime = now.toTimeString().slice(0, 5);
 
