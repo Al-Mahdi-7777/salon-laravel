@@ -62,9 +62,16 @@ async function checkTimes() {
     const res = await fetch(`/booked-times?service=${service.value}&date=${date.value}`);
     const booked = await res.json();
 
+        const now = new Date();
+    const today = now.toLocaleDateString('en-CA');
+    const currentTime = now.toTimeString().slice(0, 5);
+
     for (let option of time.options) {
-        option.disabled = booked.includes(option.value);
-        option.text = option.value + (option.disabled ? ' (booked)' : '');
+        const isBooked = booked.includes(option.value);
+        const isPast = date.value === today && option.value <= currentTime;
+
+        option.disabled = isBooked || isPast;
+        option.text = option.value + (isBooked ? ' (booked)' : isPast ? ' (past)' : '');
     }
 }
 

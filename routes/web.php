@@ -34,7 +34,13 @@ Route::post('/book', function (Request $request) {
         'service' => 'required|in:Haircut,Manicure,Facial',
         'date' => 'required|date|after_or_equal:today',
         'time' => 'required|date_format:H:i',
+    ], [
+        'time.required' => 'Please choose a future time.',
     ]);
+
+    if (\Carbon\Carbon::parse($request->date . ' ' . $request->time)->lte(now())) {
+        return back()->withErrors(['time' => 'That time has already passed. Please choose another time.'])->withInput();
+    }
 
     $exists = Booking::where('service', $request->service)
         ->where('date', $request->date)
