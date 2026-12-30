@@ -37,7 +37,7 @@ input, select { width:100%; padding:12px; border:1px solid #ddd; border-radius:8
         </select>
 
         <label>Date</label>
-        <input type="date" name="date" id="date" value="{{ old('date') }}" required>
+        <input type="date" name="date" id="date" value="{{ old('date') }}" min="{{ date('Y-m-d') }}" required>
 
         <label>Time</label>
         <select name="time" id="time" required>
