@@ -153,7 +153,7 @@ Route::put('/bookings/{booking}', function (Request $request, Booking $booking) 
 // Change status
 Route::post('/bookings/{booking}/status', function (Request $request, Booking $booking) {
     $booking->update(['status' => $request->status]);
-    return redirect('/bookings');
+    return redirect('/bookings')->with('success', 'Booking ' . $request->status . '!');
 })->middleware('auth');
 
 // Delete - ONLY if logged in
