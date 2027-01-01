@@ -75,7 +75,7 @@ Route::post('/book', function (Request $request) {
     ]);
 
     return redirect('/book')->with('success', "Booking saved! {$request->service} on {$request->date} at {$request->time}. We will confirm soon.");
-});
+})->middleware('throttle:5,1');
 
 // LOGIN - show form
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
