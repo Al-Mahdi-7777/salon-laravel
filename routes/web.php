@@ -42,9 +42,9 @@ Route::post('/book', function (Request $request) {
         return back()->withErrors(['time' => 'That time has already passed. Please choose another time.'])->withInput();
     }
 
-    $openTime = '09:00';
-    $closeTime = '21:00';
-    $closedDay = 5; // 0=Sunday, 1=Monday ... 5=Friday, 6=Saturday
+    $openTime = config('salon.open_time');
+    $closeTime = config('salon.close_time');
+    $closedDay = config('salon.closed_day');
 
     if (\Carbon\Carbon::parse($request->date)->dayOfWeek == $closedDay) {
         return back()->withErrors(['date' => 'We are closed on Fridays. Please choose another day.'])->withInput();
@@ -55,7 +55,7 @@ Route::post('/book', function (Request $request) {
     }
 
     // only 2 services in the same time
-    $maxPerTime = 2;
+    $maxPerTime = config('salon.max_per_time');
 
     $count = Booking::where('date', $request->date)
         ->where('time', $request->time)
@@ -155,9 +155,9 @@ Route::put('/bookings/{booking}', function (Request $request, Booking $booking) 
         return back()->withErrors(['time' => 'That time has already passed. Please choose another time.'])->withInput();
     }
 
-    $openTime = '09:00';
-    $closeTime = '21:00';
-    $closedDay = 5; // 0=Sunday, 1=Monday ... 5=Friday, 6=Saturday
+    $openTime = config('salon.open_time');
+    $closeTime = config('salon.close_time');
+    $closedDay = config('salon.closed_day');
 
     if (\Carbon\Carbon::parse($request->date)->dayOfWeek == $closedDay) {
         return back()->withErrors(['date' => 'We are closed on Fridays. Please choose another day.'])->withInput();
@@ -167,7 +167,7 @@ Route::put('/bookings/{booking}', function (Request $request, Booking $booking) 
         return back()->withErrors(['time' => 'We are open 09:00 to 21:00. Please choose a time in working hours.'])->withInput();
     }
 
-    $maxPerTime = 2;
+    $maxPerTime = config('salon.max_per_time');
 
     $count = Booking::where('date', $request->date)
         ->where('time', $request->time)

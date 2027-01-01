@@ -38,7 +38,7 @@ input, select { width:100%; padding:12px; border:1px solid #ddd; border-radius:8
 
         <label>Time</label>
         <select name="time" id="time" required>
-                        @foreach(['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00'] as $t)
+            @foreach(config('salon.times') as $t)
                 <option value="{{ $t }}" {{ old('time', substr($booking->time,0,5)) == $t ? 'selected' : '' }}>{{ $t }}</option>
             @endforeach
         </select>
