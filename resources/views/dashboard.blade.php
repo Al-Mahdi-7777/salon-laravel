@@ -54,7 +54,7 @@ a { color: #111; }
     @forelse($upcoming as $booking)
         <p style="display:flex; justify-content:space-between; border-bottom:1px solid #eee; padding-bottom:8px;">
             <span>{{ $booking->name }} - {{ $booking->service }}</span>
-            <span>{{ $booking->date }} {{ $booking->time }} ({{ $booking->status }})</span>
+            <span>{{ \Carbon\Carbon::parse($booking->date)->format('d/m/Y') }} {{ substr($booking->time, 0, 5) }} ({{ $booking->status }})</span>
         </p>
     @empty
         <p>No upcoming bookings.</p>
