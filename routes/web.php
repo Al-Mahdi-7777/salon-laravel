@@ -80,7 +80,7 @@ Route::post('/book', function (Request $request) {
 // LOGIN - show form
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 // LOGIN - check password
-Route::post('/login', [AuthController::class, 'login']);
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
 // LOGOUT
 Route::post('/logout', [AuthController::class, 'logout']);
 
