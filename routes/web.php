@@ -42,6 +42,18 @@ Route::post('/book', function (Request $request) {
         return back()->withErrors(['time' => 'That time has already passed. Please choose another time.'])->withInput();
     }
 
+    $openTime = '09:00';
+    $closeTime = '21:00';
+    $closedDay = 5; // 0=Sunday, 1=Monday ... 5=Friday, 6=Saturday
+
+    if (\Carbon\Carbon::parse($request->date)->dayOfWeek == $closedDay) {
+        return back()->withErrors(['date' => 'We are closed on Fridays. Please choose another day.'])->withInput();
+    }
+
+    if ($request->time < $openTime || $request->time >= $closeTime) {
+        return back()->withErrors(['time' => 'We are open 09:00 to 21:00. Please choose a time in working hours.'])->withInput();
+    }
+
     // only 2 services in the same time
     $maxPerTime = 2;
 
@@ -141,6 +153,18 @@ Route::put('/bookings/{booking}', function (Request $request, Booking $booking) 
 
     if (\Carbon\Carbon::parse($request->date . ' ' . $request->time)->lte(now())) {
         return back()->withErrors(['time' => 'That time has already passed. Please choose another time.'])->withInput();
+    }
+
+    $openTime = '09:00';
+    $closeTime = '21:00';
+    $closedDay = 5; // 0=Sunday, 1=Monday ... 5=Friday, 6=Saturday
+
+    if (\Carbon\Carbon::parse($request->date)->dayOfWeek == $closedDay) {
+        return back()->withErrors(['date' => 'We are closed on Fridays. Please choose another day.'])->withInput();
+    }
+
+    if ($request->time < $openTime || $request->time >= $closeTime) {
+        return back()->withErrors(['time' => 'We are open 09:00 to 21:00. Please choose a time in working hours.'])->withInput();
     }
 
     $maxPerTime = 2;
