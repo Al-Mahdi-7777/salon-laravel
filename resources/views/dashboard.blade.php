@@ -47,3 +47,16 @@ a { color: #111; }
         <p>✨ Facial: <b>{{ $facial }}</b></p>
     </div>
 </div>
+
+<div style="background:white; padding:20px; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.08); margin-top:16px;">
+    <h3 style="margin-top:0;">📅 Upcoming Bookings</h3>
+
+    @forelse($upcoming as $booking)
+        <p style="display:flex; justify-content:space-between; border-bottom:1px solid #eee; padding-bottom:8px;">
+            <span>{{ $booking->name }} - {{ $booking->service }}</span>
+            <span>{{ $booking->date }} {{ $booking->time }} ({{ $booking->status }})</span>
+        </p>
+    @empty
+        <p>No upcoming bookings.</p>
+    @endforelse
+</div>

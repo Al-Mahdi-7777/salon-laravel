@@ -213,5 +213,12 @@ Route::get('/dashboard', function () {
     $facial = \App\Models\Booking::where('service', 'Facial')->where('status', '!=', 'cancelled')->count();
     $revenue = ($haircut * 1000) + ($manicure * 1500) + ($facial * 2500);
 
-    return view('dashboard', compact('total', 'today', 'pending', 'confirmed', 'cancelled', 'haircut', 'manicure', 'facial', 'revenue'));
+    $upcoming = \App\Models\Booking::where('date', '>=', date('Y-m-d'))
+        ->where('status', '!=', 'cancelled')
+        ->orderBy('date')
+        ->orderBy('time')
+        ->take(5)
+        ->get();
+
+    return view('dashboard', compact('total', 'today', 'pending', 'confirmed', 'cancelled', 'haircut', 'manicure', 'facial', 'revenue', 'upcoming'));
 })->middleware('auth');
