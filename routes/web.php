@@ -42,14 +42,16 @@ Route::post('/book', function (Request $request) {
         return back()->withErrors(['time' => 'That time has already passed. Please choose another time.'])->withInput();
     }
 
-    $exists = Booking::where('service', $request->service)
-        ->where('date', $request->date)
+    // only 2 services in the same time
+    $maxPerTime = 2;
+
+    $count = Booking::where('date', $request->date)
         ->where('time', $request->time)
         ->where('status', '!=', 'cancelled')
-        ->exists();
+        ->count();
 
-    if ($exists) {
-        return back()->withErrors(['time' => 'That time is already booked for this service. Please choose another time.'])->withInput();
+    if ($count >= $maxPerTime) {
+        return back()->withErrors(['time' => 'That time is fully booked. Please choose another time.'])->withInput();
     }
 
     Booking::create([
@@ -141,15 +143,16 @@ Route::put('/bookings/{booking}', function (Request $request, Booking $booking) 
         return back()->withErrors(['time' => 'That time has already passed. Please choose another time.'])->withInput();
     }
 
-    $exists = Booking::where('service', $request->service)
-        ->where('date', $request->date)
+    $maxPerTime = 2;
+
+    $count = Booking::where('date', $request->date)
         ->where('time', $request->time)
         ->where('status', '!=', 'cancelled')
         ->where('id', '!=', $booking->id)
-        ->exists();
+        ->count();
 
-    if ($exists) {
-        return back()->withErrors(['time' => 'That time is already booked for this service.'])->withInput();
+    if ($booking->status != 'cancelled' && $count >= $maxPerTime) {
+        return back()->withErrors(['time' => 'That time is fully booked. Please choose another time.'])->withInput();
     }
 
     $booking->update([
