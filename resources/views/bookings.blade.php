@@ -53,7 +53,7 @@
         @endif
         {{ $b->name }} ({{ $b->phone }})
         <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $b->phone) }}?text={{ urlencode('Hello ' . $b->name . ', your ' . $b->service . ' booking on ' . $b->date . ' at ' . ($b->time ? substr($b->time, 0, 5) : '--:--') . ' is ' . $b->status . '.') }}" target="_blank" style="background:#25D366; color:white; padding:2px 8px; border-radius:10px; text-decoration:none; font-size:12px;">💬 WhatsApp</a>
-        - {{ $b->service }} on {{ $b->date }} at {{ $b->time ? substr($b->time, 0, 5) : '--:--' }} - 
+        - {{ $b->service }} on {{ \Carbon\Carbon::parse($b->date)->format('d/m/Y') }} at {{ $b->time ? substr($b->time, 0, 5) : '--:--' }} - 
         <span style="background:{{ $b->status == 'confirmed' ? '#dcfce7' : ($b->status == 'cancelled' ? '#fee2e2' : '#fef3c7') }}; color:{{ $b->status == 'confirmed' ? '#166534' : ($b->status == 'cancelled' ? '#991b1b' : '#92400e') }}; padding:4px 10px; border-radius:20px; font-size:12px; font-weight:bold;">{{ $b->status }}</span>
         <div style="display:flex; gap:6px; align-items:center;">
             <a href="/bookings/{{ $b->id }}/edit" style="background:#111; color:white; padding:6px 10px; border-radius:8px; text-decoration:none; font-size:13px;">Edit ✏️</a>
